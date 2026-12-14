@@ -100,3 +100,15 @@
   from = "/letenky"
   to = "/sluzby/sluzebni-cesty"
   status = 301
+
+# Skrytá stránka s programem sympozia (QR kód) a její PDF — nesmí do vyhledávačů.
+# PDF nemá meta tag, proto hlavička. V robots.txt se NEBLOKUJE (noindex musí jít přečíst).
+[[headers]]
+  for = "/coloplast-sympozium-2027"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/files/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as OchranaOsobnichUdajuRouteImport } from './routes/ochrana-osobnich-udaju'
 import { Route as KontaktyRouteImport } from './routes/kontakty'
+import { Route as ColoplastSympozium2027RouteImport } from './routes/coloplast-sympozium-2027'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EnIndexRouteImport } from './routes/en/index'
@@ -27,6 +28,11 @@ const OchranaOsobnichUdajuRoute = OchranaOsobnichUdajuRouteImport.update({
 const KontaktyRoute = KontaktyRouteImport.update({
   id: '/kontakty',
   path: '/kontakty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColoplastSympozium2027Route = ColoplastSympozium2027RouteImport.update({
+  id: '/coloplast-sympozium-2027',
+  path: '/coloplast-sympozium-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplatRoute = SplatRouteImport.update({
@@ -68,6 +74,7 @@ const EnServicesSlugRoute = EnServicesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/coloplast-sympozium-2027': typeof ColoplastSympozium2027Route
   '/kontakty': typeof KontaktyRoute
   '/ochrana-osobnich-udaju': typeof OchranaOsobnichUdajuRoute
   '/en/contact': typeof EnContactRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/coloplast-sympozium-2027': typeof ColoplastSympozium2027Route
   '/kontakty': typeof KontaktyRoute
   '/ochrana-osobnich-udaju': typeof OchranaOsobnichUdajuRoute
   '/en/contact': typeof EnContactRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/coloplast-sympozium-2027': typeof ColoplastSympozium2027Route
   '/kontakty': typeof KontaktyRoute
   '/ochrana-osobnich-udaju': typeof OchranaOsobnichUdajuRoute
   '/en/contact': typeof EnContactRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$'
+    | '/coloplast-sympozium-2027'
     | '/kontakty'
     | '/ochrana-osobnich-udaju'
     | '/en/contact'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$'
+    | '/coloplast-sympozium-2027'
     | '/kontakty'
     | '/ochrana-osobnich-udaju'
     | '/en/contact'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$'
+    | '/coloplast-sympozium-2027'
     | '/kontakty'
     | '/ochrana-osobnich-udaju'
     | '/en/contact'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
+  ColoplastSympozium2027Route: typeof ColoplastSympozium2027Route
   KontaktyRoute: typeof KontaktyRoute
   OchranaOsobnichUdajuRoute: typeof OchranaOsobnichUdajuRoute
   EnContactRoute: typeof EnContactRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/kontakty'
       fullPath: '/kontakty'
       preLoaderRoute: typeof KontaktyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coloplast-sympozium-2027': {
+      id: '/coloplast-sympozium-2027'
+      path: '/coloplast-sympozium-2027'
+      fullPath: '/coloplast-sympozium-2027'
+      preLoaderRoute: typeof ColoplastSympozium2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
+  ColoplastSympozium2027Route: ColoplastSympozium2027Route,
   KontaktyRoute: KontaktyRoute,
   OchranaOsobnichUdajuRoute: OchranaOsobnichUdajuRoute,
   EnContactRoute: EnContactRoute,

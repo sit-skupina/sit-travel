@@ -3746,3 +3746,392 @@ html {
   .stv-scene, .stv-photo, .stv-chip, .stv-pol, .stv-chip-inner, .stv-stage, .stv-detail, .stv-places li, .stv-prog li, .stv-incl-list li { transition: none !important; animation: none !important; }
   .stv-scene.is-current .stv-chip, .stv-scene.is-current .stv-pol { scale: 1; opacity: 1; }
 }
+
+/* ─── Skrytá stránka: program Coloplast sympozia (mobile first) ─────────── */
+.sym {
+  min-height: 100vh;
+  background: #F7F5F0;
+  --sym-orange: #C9530E;
+  --sym-ink: #1A1A1A;
+  --sym-line: #E3D6CB;
+}
+.sym-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Hero */
+.sym-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 28px; /* pod fixní navigací (60 px) */
+  color: #fff;
+  background:
+    radial-gradient(70% 55% at 100% 0%, rgba(201, 83, 14, 0.55), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(201, 83, 14, 0.18), transparent 70%),
+    #1A1A1A;
+  border-radius: 0 0 28px 28px;
+}
+.sym-hero .sym-inner {
+  position: relative;
+}
+.sym-dots {
+  position: absolute;
+  top: 72px;
+  right: 14px;
+  width: 76px;
+  height: 76px;
+  pointer-events: none;
+}
+.sym-eyebrow {
+  display: block;
+  width: fit-content;
+  margin-top: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFD2B3;
+}
+.sym-h1 {
+  margin: 14px 0 22px;
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.sym-info {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.sym-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sym-info-row:last-child {
+  background: var(--sym-orange);
+  border-color: transparent;
+}
+.sym-info-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFD2B3;
+}
+.sym-info-row:last-child .sym-info-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.sym-info-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.sym-info-row dt {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.sym-info-row dd {
+  margin: 1px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+}
+
+/* Bloky programu */
+.sym-main {
+  padding-top: 36px;
+  padding-bottom: 56px;
+}
+.sym-block + .sym-block {
+  margin-top: 44px;
+}
+.sym-block-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.sym-block-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--sym-orange);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(201, 83, 14, 0.6);
+}
+.sym-block-icon svg {
+  width: 30px;
+  height: 30px;
+}
+.sym-block-label {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sym-orange);
+}
+.sym-block-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #8F3A09;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 0 1px var(--sym-line);
+}
+.sym-block-title {
+  margin: 2px 0 0;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--sym-ink);
+}
+
+/* Časová osa */
+.sym-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sym-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-bottom: 14px;
+}
+.sym-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 2px;
+  background: var(--sym-line);
+}
+.sym-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--sym-orange);
+  color: var(--sym-orange);
+}
+.sym-node svg {
+  width: 24px;
+  height: 24px;
+}
+.sym-card {
+  padding: 14px 16px 15px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(26, 26, 26, 0.06),
+    0 6px 16px -10px rgba(26, 26, 26, 0.25);
+}
+.sym-time {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-primary-light);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #8F3A09;
+}
+.sym-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--sym-ink);
+  overflow-wrap: anywhere;
+}
+.sym-subtitle {
+  margin: 3px 0 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #3F3E3A;
+  overflow-wrap: anywhere;
+}
+.sym-people {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6B6A66;
+  overflow-wrap: anywhere;
+}
+.sym-people + .sym-people {
+  margin-top: 4px;
+}
+
+/* Zvýrazněný bod (SenSura Mio Black) */
+.sym-item--highlight .sym-node {
+  background: var(--sym-ink);
+  border-color: var(--sym-ink);
+  color: #fff;
+}
+.sym-item--highlight .sym-card {
+  background: var(--sym-ink);
+  box-shadow: 0 10px 22px -12px rgba(26, 26, 26, 0.7);
+}
+.sym-item--highlight .sym-time {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFD2B3;
+}
+.sym-item--highlight .sym-title {
+  color: #fff;
+}
+.sym-item--highlight .sym-people {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Přestávka a organizační body */
+.sym-item--quiet .sym-node {
+  background: transparent;
+  border: 2px dashed #B9B3A6;
+  color: #7A786F;
+}
+.sym-item--quiet .sym-card {
+  padding: 11px 16px;
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed #CFC8BA;
+}
+.sym-item--quiet .sym-time {
+  margin-bottom: 4px;
+  background: #EAE6DC;
+  color: #5C5A54;
+}
+.sym-item--quiet .sym-title {
+  font-weight: 500;
+  color: #5C5A54;
+}
+
+/* Stažení PDF */
+.sym-download {
+  margin-top: 44px;
+  padding: 24px 16px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(26, 26, 26, 0.06),
+    0 6px 16px -10px rgba(26, 26, 26, 0.25);
+}
+.sym-download-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--color-primary-light);
+  color: var(--sym-orange);
+}
+.sym-download-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.sym-download-btn {
+  width: 100%;
+  height: 54px;
+  font-size: 16px;
+  white-space: normal;
+}
+.sym-download-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (min-width: 640px) {
+  .sym-inner {
+    padding: 0 24px;
+  }
+  .sym-hero {
+    padding: 112px 0 44px; /* pod fixní navigací (72 px) */
+    border-radius: 0 0 40px 40px;
+  }
+  .sym-dots {
+    top: 96px;
+    right: 24px;
+    width: 110px;
+    height: 110px;
+  }
+  .sym-h1 {
+    font-size: 56px;
+    margin-bottom: 32px;
+  }
+  .sym-info {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sym-info-row:last-child {
+    grid-column: 1 / -1;
+  }
+  .sym-main {
+    padding-top: 52px;
+    padding-bottom: 96px;
+  }
+  .sym-item {
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 18px;
+  }
+  .sym-item:not(:last-child)::before {
+    left: 25px;
+    top: 52px;
+  }
+  .sym-node {
+    width: 52px;
+    height: 52px;
+  }
+  .sym-node svg {
+    width: 28px;
+    height: 28px;
+  }
+  .sym-card {
+    padding: 18px 22px 20px;
+  }
+  .sym-title {
+    font-size: 18px;
+  }
+  .sym-download-btn {
+    width: auto;
+    padding: 0 40px;
+  }
+  .sym-download {
+    padding: 32px;
+  }
+}

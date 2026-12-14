@@ -11,13 +11,16 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   cloudflare: false,
   tanstackStart: {
+    // Skrytá stránka není odkázaná odnikud, crawler by ji nenašel — předrenderuje se explicitně.
+    pages: [{ path: "/coloplast-sympozium-2027" }],
     prerender: {
       enabled: true,
       crawlLinks: true,
       autoSubfolderIndex: true,
       // Statické soubory z public/ (PDF) se nesmí předrenderovat — crawler by je přepsal
       // jako text a poškodil (PDF se pak otevře prázdné).
-      filter: ({ path }: { path: string }) => !path.startsWith("/dokumenty/"),
+      filter: ({ path }: { path: string }) =>
+        !path.startsWith("/dokumenty/") && !path.startsWith("/files/"),
     },
   },
 });
